@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Potato Cinema — Log In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=DynaPuff:wght@400..700&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .auth-page {
+      min-height: 100vh;
+      display: flex; 
+      align-items: center; justify-content: center;
+      padding: 2rem;
+      background-image: linear-gradient(rgba(0,0,0,0.85),rgba(0,0,0,0.92)),
+        url("https://i.pinimg.com/1200x/18/d0/3c/18d03c1a5d5c3a4ad989a996abdf1543.jpg");
+      background-size: cover; 
+      background-position: center;
+    }
+    .auth-card {
+      background: rgba(14,14,20,0.96);
+      border: 1px solid var(--border); border-radius: 24px;
+      padding: 2.5rem 2.5rem;
+      width: 100%; max-width: 420px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    }
+    .auth-logo { text-align: center; margin-bottom: 2rem; }
+    .auth-logo a { text-decoration: none; }
+    .auth-title { font-family: var(--font-mono); font-size: 1.6rem; text-align: center; margin-bottom: 0.4rem; }
+    .auth-sub { text-align: center; color: var(--muted); font-size: 0.85rem; margin-bottom: 2rem; }
+
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label { display: block; font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted2); margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .form-group input {
+      width: 100%; background: rgba(255,255,255,0.04); border: 1.5px solid var(--border);
+      border-radius: 10px; color: var(--white); font-family: var(--font-mono); font-size: 0.9rem;
+      padding: 0.75rem 1rem; outline: none; transition: border-color 0.2s, background 0.2s;
+    }
+    .form-group input:focus { border-color: var(--accent); background: rgba(74,158,187,0.05); }
+
+    .form-options { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    .remember { display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); cursor: pointer; }
+    .remember input { accent-color: var(--accent); }
+    .forgot { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); text-decoration: none; }
+    .forgot:hover { text-decoration: underline; }
+
+    .btn-submit {
+      width: 100%; background: var(--accent); color: var(--white);
+      border: none; border-radius: 12px; font-family: var(--font-mono);
+      font-size: 1rem; font-weight: 700; padding: 0.9rem;
+      cursor: pointer; transition: all 0.3s;
+    }
+    .btn-submit:hover { background: var(--accent2); color: #111; transform: translateY(-1px); }
+
+    .divider { display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0; }
+    .divider::before, .divider::after { content:''; flex:1; height:1px; background: var(--border); }
+    .divider span { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+
+    .social-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.5rem; }
+    .social-btn {
+      background: rgba(255,255,255,0.04); border: 1.5px solid var(--border);
+      border-radius: 10px; padding: 0.7rem; text-align: center;
+      font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted2);
+      cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    }
+    .social-btn:hover { border-color: rgba(255,255,255,0.3); color: var(--white); }
+
+    .auth-footer { text-align: center; font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); }
+    .auth-footer a { color: var(--accent); text-decoration: none; }
+    .auth-footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <a href="index.html">
+          <i class="fa-solid fa-face-smile fa-2xl"></i>
+        </a>
+      </div>
+      <h2 class="auth-title">Welcome Back</h2>
+      <p class="auth-sub">Log in to access your bookings and tickets</p>
+
+      <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@example.com"></div>
+      <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••"></div>
+
+      <div class="form-options">
+        <label class="remember"><input type="checkbox"> Remember me</label>
+        <a href="#" class="forgot">Forgot password?</a>
+      </div>
+
+      <button class="btn-submit" onclick="handleLogin()">Log In</button>
+
+      <div class="divider"><span>or continue with</span></div>
+
+      <div class="social-btns">
+        <div class="social-btn">
+          <img src="https://cdn-icons-png.flaticon.com/128/281/281764.png" loading="lazy" alt="Search " title="Search " width="20" height="20"> Google</div>
+        <div class="social-btn">
+          <img src="https://cdn-icons-png.flaticon.com/128/5968/5968764.png" loading="lazy" alt="Facebook " title="Facebook " width="20" height="20">Facebook</div>
+      </div>
+
+      <div class="auth-footer"><span><a href="index.html">Back</a></span> | Don't have an account? <a href="signup.html">Sign up for free</a></div>
+    </div>
+  </div>
+
+  <script>
+    function handleLogin() {
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>

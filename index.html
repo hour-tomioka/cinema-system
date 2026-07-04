@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cool Cinema — Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=DynaPuff:wght@400..700&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-top">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-face-smile fa-2xl"></i>
+        <span class="logo-text">Cool Cinema</span>
+      </a>
+      <div class="search-wrapper">
+        <input type="text" placeholder="Search movies..." />
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16" class="search-icon">
+          <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398l3.85 3.85a1 1 0 0 0 1.415-1.415zm-5.242 1.156a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11"/>
+        </svg>
+      </div>
+      <div class="header-actions">
+        <a href="tickets.html" class="btn-pill">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-ticket" viewBox="0 0 16 16">
+          <path d="M0 4.5A1.5 1.5 0 0 1 1.5 3h13A1.5 1.5 0 0 1 16 4.5V6a.5.5 0 0 1-.5.5 1.5 1.5 0 0 0 0 3 .5.5 0 0 1 .5.5v1.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 11.5V10a.5.5 0 0 1 .5-.5 1.5 1.5 0 1 0 0-3A.5.5 0 0 1 0 6zM1.5 4a.5.5 0 0 0-.5.5v1.05a2.5 2.5 0 0 1 0 4.9v1.05a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5v-1.05a2.5 2.5 0 0 1 0-4.9V4.5a.5.5 0 0 0-.5-.5z"/>
+        </svg>Tickets</a>
+        <a href="login.html" class="btn-pill">Log in</a>
+        <a href="signup.html" class="btn-pill primary">Sign up</a>
+      </div>
+    </div>
+    <nav class="navbar">
+      <ul class="nav-link">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="movies.html">Movies</a></li>
+        <li><a href="cinema.html">Cinema</a></li>
+        <li><a href="food.html">Food & Drink</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Experience Cinema<br>Like Never Before</h1>
+      <p class="hero-subtitle">Enjoy the latest blockbusters on the big screen with crystal-clear visuals, immersive surround sound, and comfortable seating.</p>
+      <p class="hero-description">Browse movies, check showtimes, and book your seats instantly — fast, easy, and convenient.</p>
+      <div class="hero-buttons">
+        <a href="movies.html" class="btn btn-primary">Browse Movies</a>
+        <a href="tickets.html" class="btn btn-secondary">Book Tickets</a>
+      </div>
+    </div>
+    <div class="slider">
+      <div class="slides">
+        <div class="slide"><img src="https://i.pinimg.com/736x/39/9b/83/399b83aa72375e3e8aad65b57656f646.jpg" alt="Movie poster"></div>
+        <div class="slide"><img src="https://i.pinimg.com/736x/f2/ed/56/f2ed560fe62d4de524ad4be43d5658fb.jpg" alt="Movie poster"></div>
+        <div class="slide"><img src="https://i.pinimg.com/736x/07/74/ba/0774ba575199987ba2f2e2b45dde18e1.jpg" alt="Movie poster"></div>
+        <div class="slide"><img src="https://i.pinimg.com/736x/85/9c/1e/859c1e9621c22a994eb74cf25ff8446b.jpg" alt="Movie poster"></div>
+        <div class="slide"><img src="https://i.pinimg.com/1200x/c1/66/ca/c166caa97b92d366b79d3a0eb6f5e974.jpg" alt="Movie poster"></div>
+      </div>
+    </div>
+   
+  </section>
+
+  <!-- NOW SHOWING -->
+  <section class="now-showing" id="movies">
+    <div class="section-container">
+      <h2 class="section-title">Now Showing</h2>
+      <p class="section-subtitle">Catch the latest blockbusters on the big screen</p>
+      <div class="movie-grid">
+        <div class="movie-card">
+          <div class="movie-poster">
+            <img src="https://i.pinimg.com/736x/39/9b/83/399b83aa72375e3e8aad65b57656f646.jpg" alt="Demon Slayer">
+            <div class="movie-overlay"><button class="play-btn">▶ Watch Trailer</button></div>
+          </div>
+          <div class="movie-info">
+            <h3>Demon Slayer: Infinity Castle</h3>
+            <div class="movie-meta"><span class="genre">Animation</span><span class="rating">⭐ 8.9</span></div>
+            <p class="movie-description">The final battle begins in the most epic arc yet.</p>
+            <button class="btn-book" onclick="location.href='tickets.html?movie=Demon+Slayer'">Book Now</button>
+          </div>
+        </div>
+        <div class="movie-card">
+          <div class="movie-poster">
+            <img src="https://i.pinimg.com/736x/f2/ed/56/f2ed560fe62d4de524ad4be43d5658fb.jpg" alt="Spider-Man">
+            <div class="movie-overlay"><button class="play-btn">▶ Watch Trailer</button></div>
+          </div>
+          <div class="movie-info">
+            <h3>Spider-Man: No Way Home</h3>
+            <div class="movie-meta"><span class="genre">Action</span><span class="rating">⭐ 7.5</span></div>
+            <p class="movie-description">The multiverse breaks open and three worlds collide.</p>
+            <button class="btn-book" onclick="location.href='tickets.html?movie=Spider-Man'">Book Now</button>
+          </div>
+        </div>
+        <div class="movie-card">
+          <div class="movie-poster">
+            <img src="https://i.pinimg.com/736x/07/74/ba/0774ba575199987ba2f2e2b45dde18e1.jpg" alt="Avatar">
+            <div class="movie-overlay"><button class="play-btn">▶ Watch Trailer</button></div>
+          </div>
+          <div class="movie-info">
+            <h3>Avatar</h3>
+            <div class="movie-meta"><span class="genre">Sci-Fi</span><span class="rating">⭐ 7.8</span></div>
+            <p class="movie-description">Return to Pandora for a visually breathtaking journey.</p>
+            <button class="btn-book" onclick="location.href='tickets.html?movie=Avatar'">Book Now</button>
+          </div>
+        </div>
+        <div class="movie-card">
+          <div class="movie-poster">
+            <img src="https://i.pinimg.com/736x/85/9c/1e/859c1e9621c22a994eb74cf25ff8446b.jpg" alt="JJK">
+            <div class="movie-overlay"><button class="play-btn">▶ Watch Trailer</button></div>
+          </div>
+          <div class="movie-info">
+            <h3>Jujutsu Kaisen</h3>
+            <div class="movie-meta"><span class="genre">Animation</span><span class="rating">⭐ 8.2</span></div>
+            <p class="movie-description">A gripping tale of survival against impossible odds.</p>
+            <button class="btn-book" onclick="location.href='tickets.html?movie=The+Last+Stand'">Book Now</button>
+          </div>
+        </div>
+        <div class="movie-card">
+          <div class="movie-poster">
+            <img src="https://i.pinimg.com/736x/d9/fb/75/d9fb7567d76fe4b685428a30da286a15.jpg" alt="Can This Love Be Translated">
+            <div class="movie-overlay"><button class="play-btn">▶ Watch Trailer</button></div>
+          </div>
+          <div class="movie-info">
+            <h3>Can This Love Be Translated</h3>
+            <div class="movie-meta"><span class="genre">Romance</span><span class="rating">⭐ 8.9</span></div>
+            <p class="movie-description">A cross-cultural love story told with stunning beauty.</p>
+            <button class="btn-book" onclick="location.href='tickets.html?movie=Can+This+Love'">Book Now</button>
+          </div>
+        </div>
+        <div class="movie-card">
+          <div class="movie-poster">
+            <img src="https://i.pinimg.com/474x/10/c1/d1/10c1d1fefe8967470154ede42d0156a7.jpg" alt="Kung Fu Panda 4">
+            <div class="movie-overlay"><button class="play-btn">▶ Watch Trailer</button></div>
+          </div>
+          <div class="movie-info">
+            <h3>Kung Fu Panda 4</h3>
+            <div class="movie-meta"><span class="genre">Animation</span><span class="rating">⭐ 7.5</span></div>
+            <p class="movie-description">Po faces a new mystical villain in his greatest adventure.</p>
+            <button class="btn-book" onclick="location.href='tickets.html?movie=Kung+Fu+Panda+4'">Book Now</button>
+          </div>
+        </div>
+        <div class="movie-card">
+          <div class="movie-poster">
+            <img src="https://i.pinimg.com/1200x/c1/66/ca/c166caa97b92d366b79d3a0eb6f5e974.jpg" alt="Zootopia">
+            <div class="movie-overlay"><button class="play-btn">▶ Watch Trailer</button></div>
+          </div>
+          <div class="movie-info">
+            <h3>Zootopia 2</h3>
+            <div class="movie-meta"><span class="genre">Animation</span><span class="rating">⭐ 7.9</span></div>
+            <p class="movie-description">Riley faces new emotions in this heartwarming sequel.</p>
+            <button class="btn-book" onclick="location.href='tickets.html?movie=Inside+Out+2'">Book Now</button>
+          </div>
+        </div>
+        <div class="movie-card">
+          <div class="movie-poster">
+            <img src="https://i.pinimg.com/736x/da/87/ed/da87ed1a4c5f8fa18eb6204abfe17999.jpg" alt="we bare bear">
+            <div class="movie-overlay"><button class="play-btn">▶ Watch Trailer</button></div>
+          </div>
+          <div class="movie-info">
+            <h3>We Bare Bears</h3>
+            <div class="movie-meta"><span class="genre">Cartoon</span><span class="rating">⭐ 8.2</span></div>
+            <p class="movie-description">Three bear brothers—Grizzly, Panda, and Ice Bear</p>
+            <button class="btn-book" onclick="location.href='tickets.html?movie=Jujutsu+Kaisen'">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="cinema">
+    <div class="section-container">
+      <h2 class="section-title">Premium Cinema Experience</h2>
+      <p class="section-subtitle">Discover what makes us special</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M8 3a5 5 0 0 0-5 5v1h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a6 6 0 1 1 12 0v5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1V8a5 5 0 0 0-5-5z"/>
+            </svg>
+          </div>
+          <h3>Dolby Atmos Sound</h3>
+          <p>Immersive 3D surround sound that puts you right in the middle of the action</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm7.5-6.923c-.67.204-1.335.82-1.887 1.855A7.97 7.97 0 0 0 5.5 5h2V1.077zM4.249 3.539A7.01 7.01 0 0 0 3.051 3.05c.362.184.763.349 1.198.49zM3.509 7.5c.036-1.07.188-2.087.436-3.008a9.124 9.124 0 0 1-1.565-.667A6.964 6.964 0 0 0 1.018 7.5h2.49zm1.4-2.741H7.5V5.091c-.91-.03-1.783-.145-2.591-.332zM8.5 5.09V7.5h2.99a12.342 12.342 0 0 0-.399-2.741c-.808.187-1.681.301-2.591.332zM4.51 8.5c.035.987.176 1.914.399 2.741A13.612 13.612 0 0 1 7.5 10.91V8.5H4.51zm3.99 0v2.409c.91.03 1.783.145 2.591.332.223-.827.364-1.754.4-2.741H8.5z"/>
+            </svg>
+          </div>
+          <h3>IMAX Screens</h3>
+          <p>Experience movies on massive screens with stunning 4K laser projection</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M3 2.5a2.5 2.5 0 0 1 5 0 2.5 2.5 0 0 1 5 0v.006c0 .07 0 .27-.038.494H15a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1v7.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 14.5V7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h2.038A2.968 2.968 0 0 1 3 2.506V2.5z"/>
+            </svg>
+          </div>
+          <h3>Luxury Recliners</h3>
+          <p>Sink into plush, motorized recliners with adjustable comfort settings</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M0 4a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V4zm3 0a2 2 0 0 1-2 2v4a2 2 0 0 1 2 2h10a2 2 0 0 1 2-2V6a2 2 0 0 1-2-2H3z"/>
+              <path d="M8 7.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>
+            </svg>
+          </div>
+          <h3>Digital QR Tickets</h3>
+          <p>Instant QR code tickets delivered to your device — no printing required</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMING SOON -->
+  <section class="coming-soon">
+    <div class="section-container">
+      <h2 class="section-title">Coming Soon</h2>
+      <p class="section-subtitle">Get ready for these upcoming releases</p>
+    </div>
+    <div class="coming-soon-scroll">
+      <div class="coming-soon-track">
+        <div class="coming-card"><img src="https://i.pinimg.com/1200x/4e/1c/62/4e1c628478f29306fd34afde31874f5d.jpg" alt="Uncharted">
+          <div class="coming-info"><h4>Uncharted</h4><p class="release-date">July 26, 2026</p>
+          </div>
+        </div>
+
+        <div class="coming-card"><img src="https://i.pinimg.com/736x/2b/14/da/2b14da6668dcc8e6456ab0ce9bcf1a5d.jpg" alt="Harry Potter">
+          <div class="coming-info"><h4>Harry Potter</h4><p class="release-date">June 14, 2026</p>
+          </div>
+        </div>
+
+        <div class="coming-card"><img src="https://i.pinimg.com/736x/b2/8b/51/b28b5103aad301e194d35670a57547d4.jpg" alt="Frozen 2">
+          <div class="coming-info"><h4>Frozen 2</h4><p class="release-date">June 28, 2026</p>
+          </div>
+        </div>
+
+        <div class="coming-card"><img src="https://i.pinimg.com/736x/af/be/a9/afbea948a42277875defb3c9eb45c42b.jpg" alt="Doraemon">
+          <div class="coming-info"><h4>Doraemon</h4><p class="release-date">September 27, 2026</p>
+          </div>
+        </div>
+
+        <div class="coming-card"><img src="https://i.pinimg.com/736x/7d/a4/7b/7da47bcee043c95a5bbb84e8fc522a16.jpg" alt="Shinchan">
+          <div class="coming-info"><h4>Shinchan</h4><p class="release-date">May 26, 2026</p>
+          </div>
+        </div>
+
+        <div class="coming-card"><img src="https://i.pinimg.com/736x/85/9c/1e/859c1e9621c22a994eb74cf25ff8446b.jpg" alt="Jujutsu Kaisen">
+          <div class="coming-info"><h4>Jujutsu Kaisen</h4><p class="release-date">July 25, 2026</p>
+          </div>
+        </div>
+
+        <div class="coming-card"><img src="https://i.pinimg.com/1200x/c1/66/ca/c166caa97b92d366b79d3a0eb6f5e974.jpg" alt="Inside Out 2"><div class="coming-info"><h4>Inside Out 2</h4><p class="release-date">June 14, 2026</p>
+        </div>
+      </div>
+        <!-- duplicates for seamless loop -->
+        <div class="coming-card"><img src="https://i.pinimg.com/1200x/4e/1c/62/4e1c628478f29306fd34afde31874f5d.jpg" alt="Uncharted">
+          <div class="coming-info"><h4>Uncharted</h4><p class="release-date">July 26, 2026</p>
+          </div>
+        </div>
+
+        <div class="coming-card"><img src="https://i.pinimg.com/736x/2b/14/da/2b14da6668dcc8e6456ab0ce9bcf1a5d.jpg" alt="Harry Potter">
+          <div class="coming-info"><h4>Harry Potter</h4><p class="release-date">June 14, 2026</p>
+          </div>
+        </div>
+        <div class="coming-card"><img src="https://i.pinimg.com/736x/b2/8b/51/b28b5103aad301e194d35670a57547d4.jpg" alt="Frozen 2">
+          <div class="coming-info"><h4>Frozen 2</h4><p class="release-date">June 28, 2026</p>
+          </div>
+        </div>
+
+        <div class="coming-card"><img src="https://i.pinimg.com/736x/af/be/a9/afbea948a42277875defb3c9eb45c42b.jpg" alt="Doraemon">
+          <div class="coming-info"><h4>Doraemon</h4><p class="release-date">September 27, 2026</p>
+          </div>
+        </div>
+
+        <div class="coming-card"><img src="https://i.pinimg.com/736x/7d/a4/7b/7da47bcee043c95a5bbb84e8fc522a16.jpg" alt="Shinchan">
+          <div class="coming-info"><h4>Shinchan</h4><p class="release-date">May 26, 2026</p>
+          </div>
+        </div>
+
+        <div class="coming-card"><img src="https://i.pinimg.com/736x/85/9c/1e/859c1e9621c22a994eb74cf25ff8446b.jpg" alt="Jujutsu Kaisen">
+          <div class="coming-info"><h4>Jujutsu Kaisen</h4><p class="release-date">July 25, 2026</p>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>Cool Cinema</h3>
+        <p>Experience the magic of movies like never before.</p>
+        <div class="social-icons">
+          <a href="#" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"/></svg></a>
+          <a href="#" aria-label="Twitter"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334q-.002-.211-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="movies.html">Movies</a></li>
+          <li><a href="cinema.html">Our Cinemas</a></li>
+          <li><a href="tickets.html">Book Tickets</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Payment</h4>
+        <img src="payway-logo.svg" alt="aba"><br>
+        <img src="mc-logo.svg" style="width: 70px; height: 70px;">
+        <img src="https://cdn.visa.com/v2/assets/images/logos/visa/blue/logo.png" alt="Visa Home" class="w-50 p-3">
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Cool Cinema. All rights reserved. | Designed with 🎬 for movie lovers</p>
+    </div>
+  </footer>
+</body>
+</html>

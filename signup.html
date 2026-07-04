@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Potato Cinema — Sign Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=DynaPuff:wght@400..700&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    
+  </style>
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <a href="index.html">
+          <i class="fa-solid fa-face-smile fa-2xl"></i>
+        </a>
+      </div>
+      <h2 class="auth-title">Create Account</h2>
+      <p class="auth-sub">Join Cool Cinema and never miss a blockbuster</p>
+
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="Type here..."></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Type here..."></div>
+      </div>
+      <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@example.com"></div>
+      <div class="form-group"><label>Password</label><input type="password" placeholder="Min 8 characters"></div>
+      <div class="form-group"><label>Confirm Password</label><input type="password" placeholder="Re-enter password"></div>
+
+      <label class="terms"><input type="checkbox"> I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+
+      <button class="btn-submit" onclick="handleSignup()">Create My Account</button>
+
+      <div class="divider"><span>or sign up with</span></div>
+      <div class="social-btns">
+        
+        <div class="social-btn"><img src="https://cdn-icons-png.flaticon.com/128/281/281764.png" loading="lazy" alt="Search " title="Search " width="20" height="20"> Google</div>
+
+        <div class="social-btn">
+          <img src="https://cdn-icons-png.flaticon.com/128/5968/5968764.png" loading="lazy" alt="Facebook " title="Facebook " width="20" height="20">Facebook</div>
+      </div>
+
+      <div class="auth-footer"><span><a href="index.html">Back</a></span> | Already have an account? <a href="login.html">Log in</a></div>
+    </div>
+  </div>
+  <script>
+    function handleSignup() { window.location.href = 'index.html'; }
+  </script>
+</body>
+</html>

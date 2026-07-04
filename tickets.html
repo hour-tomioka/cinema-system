@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cool Cinema — Book Tickets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=DynaPuff:wght@400..700&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <!-- QR Code library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    /* ── Booking Layout ─────────────────────────────────────── */
+    .booking-page {
+      min-height: calc(100vh - var(--header-h));
+      padding: 3rem 0 5rem;
+    }
+
+    .booking-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .booking-header h1 {
+      font-family: var(--font-mono);
+      font-size: 2.2rem;
+      background: linear-gradient(135deg, var(--white) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+    .booking-header p { 
+      color: var(--muted); 
+      font-size: 0.92rem; 
+    }
+
+    /* Progress Steps */
+    .steps {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 20px; left: 50%;
+      transform: translateX(-50%);
+      width: 60%; height: 2px;
+      background: var(--border);
+      z-index: 0;
+    }
+    .step {
+      display: flex; 
+      flex-direction: column; 
+      align-items: center; 
+      gap: 0.4rem;
+      width: 120px; 
+      position: relative; 
+      z-index: 1;
+    }
+
+    .step-num {
+      width: 40px; 
+      height: 40px; 
+      border-radius: 50%;
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      background: var(--bg3); 
+      border: 2px solid var(--border);
+      font-family: var(--font-mono); 
+      font-size: 0.85rem; 
+      font-weight: 700;
+      color: var(--muted); 
+      transition: all 0.3s;
+    }
+
+    .step.active .step-num {
+      background: var(--accent); border-color: var(--accent);
+      color: var(--white); box-shadow: 0 0 20px rgba(74,158,187,0.4);
+    }
+    .step.done .step-num {
+      background: var(--green); border-color: var(--green); color: var(--white);
+    }
+    .step-label {
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); text-align: center;
+    }
+    .step.active .step-label { color: var(--accent2); }
+
+    /* Booking Box */
+    .booking-box {
+      max-width: 900px; margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    /* Step panels */
+    .step-panel { 
+      display: none; 
+      padding: 2.5rem; 
+    }
+    .step-panel.active { 
+      display: block;
+    }
+
+    /* ── Step 1: Movie + Date ────────────────────────── */
+    .movie-select-grid {
+      display: grid; 
+      grid-template-columns: 1fr 1fr; 
+      gap: 2rem;
+    }
+    .form-group { 
+      margin-bottom: 1.5rem; 
+    }
+    .form-group label {
+      display: block; 
+      font-family: var(--font-mono); 
+      font-size: 0.8rem;
+      color: var(--muted2); 
+      margin-bottom: 0.5rem; 
+      text-transform: uppercase; 
+      letter-spacing: 0.5px;
+    }
+    .form-group select, .form-group input {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      padding: 0.75rem 1rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      appearance: none;
+    }
+    .form-group select:focus, .form-group input:focus {
+      border-color: var(--accent); 
+      background: rgba(74,158,187,0.05);
+    }
+    .form-group select option { 
+      background: #1a1a2e; 
+    }
+
+    .showtime-grid {
+      display: grid; 
+      grid-template-columns: 
+      repeat(auto-fill, minmax(90px, 1fr));
+      gap: 0.75rem; 
+      margin-top: 0.5rem;
+    }
+    .showtime-btn {
+      background: rgba(255,255,255,0.04); 
+      border: 1.5px solid var(--border);
+      border-radius: 10px; 
+      padding: 0.65rem; 
+      text-align: center;
+      font-family: var(--font-mono); 
+      font-size: 0.82rem; 
+      color: var(--muted2);
+      cursor: pointer; 
+      transition: all 0.2s;
+    }
+    .showtime-btn:hover { 
+      border-color: var(--accent); 
+      color: var(--accent); 
+    }
+    .showtime-btn.selected {
+      background: rgba(74,158,187,0.15); 
+      border-color: var(--accent);
+      color: var(--accent2); 
+      font-weight: 700;
+    }
+    .showtime-btn .type { 
+      font-size: 0.65rem; 
+      color: var(--muted); 
+    }
+
+    /* ── Step 2: Seat Selection ──────────────────────── */
+    .screen-label {
+      text-align: center;
+      background: linear-gradient(180deg, rgba(74,158,187,0.15) 0%, transparent 100%);
+      border-radius: 10px 10px 0 0;
+      padding: 1rem; margin-bottom: 2rem;
+      border: 1px solid var(--border); border-bottom: none;
+      font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent2); letter-spacing: 2px;
+    }
+
+    .seat-legend {
+      display: flex; gap: 1.5rem; justify-content: center; margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .legend-item {
+      display: flex; align-items: center; gap: 0.4rem;
+      font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted);
+    }
+    .legend-dot {
+      width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0;
+    }
+    .legend-dot.available { background: rgba(255,255,255,0.1); border: 1.5px solid rgba(255,255,255,0.2); }
+    .legend-dot.selected { background: var(--accent); border: 1.5px solid var(--accent); }
+    .legend-dot.taken { background: rgba(255,255,255,0.04); border: 1.5px solid rgba(255,255,255,0.06); }
+
+    .seat-grid-wrapper { overflow-x: auto; padding-bottom: 1rem; }
+    .seat-grid {
+      display: grid; gap: 6px;
+      grid-template-columns: 20px repeat(12, 30px);
+      justify-content: center; min-width: 400px;
+    }
+    .seat-row-label {
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted);
+    }
+    .seat {
+      width: 30px; height: 28px; border-radius: 6px 6px 4px 4px;
+      background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.15);
+      cursor: pointer; transition: all 0.15s ease; display: flex;
+      align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-size: 0.6rem; color: transparent;
+    }
+    .seat:hover { background: rgba(74,158,187,0.2); border-color: var(--accent); }
+    .seat.selected {
+      background: var(--accent); border-color: var(--accent); color: var(--white);
+    }
+    .seat.taken {
+      background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.05);
+      cursor: not-allowed; opacity: 0.35;
+    }
+    .seat.taken:hover { background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.05); }
+    .seat.vip {
+      background: rgba(245,200,66,0.08); border-color: rgba(245,200,66,0.25);
+    }
+    .seat.vip:hover { background: rgba(245,200,66,0.2); border-color: var(--gold); }
+    .seat.vip.selected { background: var(--gold); border-color: var(--gold); color: #111; }
+
+    .seats-info {
+      margin-top: 1.5rem; padding: 1.2rem;
+      background: rgba(74,158,187,0.06); border: 1px solid rgba(74,158,187,0.2);
+      border-radius: 10px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-mono);
+    }
+    .seats-info .label { font-size: 0.8rem; color: var(--muted); }
+    .seats-info .value { font-size: 1rem; color: var(--accent2); font-weight: 700; }
+    .seats-info .total { font-size: 1.2rem; color: var(--gold); font-weight: 700; }
+
+    /* ── Step 3: Payment ────────────────────────────── */
+    .order-summary {
+      background: rgba(74,158,187,0.05); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem;
+    }
+    .order-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-mono); font-size: 0.85rem; padding: 0.4rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05); color: var(--muted2);
+    }
+    .order-row:last-child { border-bottom: none; color: var(--white); font-size: 1rem; font-weight: 700; }
+    .order-row .price { color: var(--gold); }
+
+    .payment-methods {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.5rem;
+    }
+    .pay-method {
+      background: rgba(255,255,255,0.04); border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 1rem; text-align: center; cursor: pointer;
+      font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted2);
+      transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    }
+    .pay-method .icon { font-size: 1.5rem; }
+    .pay-method:hover { border-color: var(--accent); color: var(--accent); }
+    .pay-method.selected { background: rgba(74,158,187,0.12); border-color: var(--accent); color: var(--accent2); }
+
+    .terms-check {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted);
+      margin-bottom: 1.5rem; cursor: pointer;
+    }
+    .terms-check input { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; accent-color: var(--accent); }
+
+    /* ── Step 4: QR Ticket ──────────────────────────── */
+    .ticket-wrapper {
+      display: flex; justify-content: center;
+      animation: ticketPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    @keyframes ticketPop {
+      from { opacity: 0; transform: scale(0.7) rotate(-3deg); }
+      to   { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    .ticket-card {
+      background: linear-gradient(160deg, #0e1a2e 0%, #0a0f1a 100%);
+      border: 1px solid rgba(74,158,187,0.3);
+      border-radius: 24px;
+      width: 100%; max-width: 380px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(74,158,187,0.1);
+      position: relative;
+    }
+    .ticket-card::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%; width: 200%; height: 200%;
+      background: radial-gradient(circle at 60% 30%, rgba(74,158,187,0.07) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .ticket-header {
+      background: linear-gradient(135deg, var(--accent) 0%, #2563a8 100%);
+      padding: 1.5rem;
+      text-align: center;
+      position: relative;
+    }
+    .ticket-header .cinema-name {
+      font-family: var(--font-bung); font-size: 1.2rem; margin-bottom: 0.25rem;
+    }
+    .ticket-header .movie-title {
+      font-size: 1rem; font-weight: 700; font-family: var(--font-mono);
+    }
+
+    .ticket-body { padding: 1.5rem; }
+
+    .ticket-details {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem; margin-bottom: 1.5rem;
+    }
+    .ticket-detail-item .td-label {
+      font-family: var(--font-mono); font-size: 0.65rem; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.2rem;
+    }
+    .ticket-detail-item .td-value {
+      font-family: var(--font-mono); font-size: 0.9rem; color: var(--accent2); font-weight: 700;
+    }
+
+    .ticket-divider {
+      display: flex; align-items: center; gap: 0; margin: 1.5rem 0;
+      position: relative;
+    }
+    .ticket-divider::before {
+      content: '';
+      position: absolute; left: -1.5rem; width: 24px; height: 24px;
+      background: var(--bg); border-radius: 50%;
+      border: 1px solid rgba(74,158,187,0.3);
+    }
+    .ticket-divider::after {
+      content: '';
+      position: absolute; right: -1.5rem; width: 24px; height: 24px;
+      background: var(--bg); border-radius: 50%;
+      border: 1px solid rgba(74,158,187,0.3);
+    }
+    .ticket-divider-line {
+      flex: 1; border-top: 2px dashed rgba(74,158,187,0.2);
+    }
+
+    .qr-section { text-align: center; }
+    .qr-label {
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem;
+    }
+    #qr-code {
+      display: inline-block;
+      background: white;
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
+    }
+    #qr-code canvas, #qr-code img { display: block; }
+    .qr-hint {
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted);
+    }
+    .booking-ref {
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent);
+      margin-top: 0.5rem; letter-spacing: 2px;
+    }
+
+    .ticket-actions {
+      display: flex; gap: 1rem; justify-content: center; margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    /* ── Step Nav Buttons ───────────────────────────────── */
+    .step-nav {
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center;
+      margin-top: 2.5rem; 
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-nav {
+      font-family: var(--font-mono); 
+      font-size: 0.88rem; 
+      font-weight: 700;
+      padding: 0.75rem 1.75rem;
+      border-radius: 999px;
+      cursor: pointer; 
+      border: 2px solid transparent; 
+      transition: all 0.3s;
+    }
+    .btn-nav.back {
+      background: transparent; 
+      color: var(--muted); 
+      border-color: var(--border);
+    }
+    .btn-nav.back:hover { 
+      color: var(--white); 
+      border-color: rgba(255,255,255,0.3); 
+    }
+    .btn-nav.next {
+      background: var(--accent); color: var(--white); border-color: var(--accent);
+    }
+    .btn-nav.next:hover { 
+      background: var(--accent2); 
+      color: #111; 
+      border-color: var(--accent2); 
+    }
+    .btn-nav.confirm {
+      background: var(--green); 
+      color: var(--white); 
+      border-color: var(--green);
+    }
+    .btn-nav.confirm:hover { filter: brightness(1.15); }
+
+    /* Loader overlay */
+    .processing-overlay {
+      position: fixed; 
+      inset: 0; 
+      background: rgba(0,0,0,0.85);
+      display: flex; 
+      flex-direction: column; 
+      align-items: center; 
+      justify-content: center;
+      z-index: 9999; 
+      display: none;
+    }
+    .processing-overlay.show { 
+      display: flex; 
+    }
+    .spinner {
+      width: 50px; 
+      height: 50px; 
+      border: 3px solid var(--border);
+      border-top-color: var(--accent); 
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite; 
+      margin-bottom: 1.5rem;
+    }
+    @keyframes spin { 
+      to 
+      { 
+        transform: rotate(360deg); 
+      } 
+    }
+    .processing-text { 
+      font-family: var(--font-mono); 
+      font-size: 1rem; 
+      color: var(--accent2); 
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-top">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-face-smile fa-2xl"></i>
+        <span class="logo-text">Cool Cinema</span>
+      </a>
+      <div class="header-actions">
+        <a href="my-tickets.html" class="btn-pill" style="border-color:var(--accent);color:var(--accent);"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-ticket" viewBox="0 0 16 16">
+          <path d="M0 4.5A1.5 1.5 0 0 1 1.5 3h13A1.5 1.5 0 0 1 16 4.5V6a.5.5 0 0 1-.5.5 1.5 1.5 0 0 0 0 3 .5.5 0 0 1 .5.5v1.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 11.5V10a.5.5 0 0 1 .5-.5 1.5 1.5 0 1 0 0-3A.5.5 0 0 1 0 6zM1.5 4a.5.5 0 0 0-.5.5v1.05a2.5 2.5 0 0 1 0 4.9v1.05a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5v-1.05a2.5 2.5 0 0 1 0-4.9V4.5a.5.5 0 0 0-.5-.5z"/>
+        </svg> My Tickets</a>
+        <a href="login.html" class="btn-pill">Log in</a>
+        <a href="signup.html" class="btn-pill primary">Sign up</a>
+      </div>
+    </div>
+    <nav class="navbar">
+      <ul class="nav-link">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="movies.html">Movies</a></li>
+        <li><a href="cinema.html">Cinema</a></li>
+        <li><a href="food.html">Food & Drink</a></li>
+        <li><a href="my-tickets.html">My Tickets</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Processing overlay -->
+  <div class="processing-overlay" id="processing">
+    <div class="spinner"></div>
+    <p class="processing-text">Processing your booking...</p>
+  </div>
+
+  <section class="booking-page">
+    <div class="section-container">
+      <div class="booking-header">
+        <h1>🎟 Book Your Tickets</h1>
+        <p>Complete the steps below to secure your seats</p>
+      </div>
+
+      <!-- Progress Steps -->
+      <div class="steps">
+        <div class="step active" id="s1"><div class="step-num">1</div><div class="step-label">Movie & Time</div></div>
+        <div class="step" id="s2"><div class="step-num">2</div><div class="step-label">Choose Seats</div></div>
+        <div class="step" id="s3"><div class="step-num">3</div><div class="step-label">Payment</div></div>
+        <div class="step" id="s4"><div class="step-num">✓</div><div class="step-label">Your Ticket</div></div>
+      </div>
+
+      <div class="booking-box">
+        <!-- ── STEP 1: Movie & Date ─────────────────────────── -->
+        <div class="step-panel active" id="panel1">
+          <h2 style="font-family:var(--font-mono);font-size:1.3rem;margin-bottom:1.75rem;color:var(--accent2);">Select Movie & Showtime</h2>
+          <div class="movie-select-grid">
+            <div>
+              <div class="form-group">
+                <label>Movie</label>
+                <select id="sel-movie">
+                  <option value="Demon Slayer: Infinity Castle">Demon Slayer: Infinity Castle</option>
+                  <option value="Spider-Man: No Way Home">Spider-Man: No Way Home</option>
+                  <option value="Avatar">Avatar</option>
+                  <option value="The Last Stand">The Last Stand</option>
+                  <option value="Can This Love Be Translated">Can This Love Be Translated</option>
+                  <option value="Kung Fu Panda 4">Kung Fu Panda 4</option>
+                  <option value="Inside Out 2">Inside Out 2</option>
+                  <option value="Jujutsu Kaisen">Jujutsu Kaisen</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Cinema Hall</label>
+                <select id="sel-hall">
+                  <option>Hall 1 — Standard</option>
+                  <option>Hall 2 — Dolby Atmos</option>
+                  <option>Hall 3 — IMAX</option>
+                  <option>Hall 4 — 4DX</option>
+                  <option>Hall 5 — VIP Lounge</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Date</label>
+                <input type="date" id="sel-date" />
+              </div>
+            </div>
+            <div>
+              <div class="form-group">
+                <label>Available Showtimes</label>
+                <div class="showtime-grid">
+                  <div class="showtime-btn" onclick="selectTime(this, '10:30 AM')">10:30 AM<br><span class="type">Standard</span></div>
+                  <div class="showtime-btn" onclick="selectTime(this, '1:00 PM')">1:00 PM<br><span class="type">Dolby</span></div>
+                  <div class="showtime-btn" onclick="selectTime(this, '3:30 PM')">3:30 PM<br><span class="type">IMAX</span></div>
+                  <div class="showtime-btn selected" onclick="selectTime(this, '6:00 PM')">6:00 PM<br><span class="type">Standard</span></div>
+                  <div class="showtime-btn" onclick="selectTime(this, '8:45 PM')">8:45 PM<br><span class="type">4DX</span></div>
+                  <div class="showtime-btn" onclick="selectTime(this, '11:15 PM')">11:15 PM<br><span class="type">VIP</span></div>
+                </div>
+              </div>
+              <div class="form-group" style="margin-top:1.5rem;">
+                <label>Number of Tickets</label>
+                <select id="sel-qty">
+                  <option>1</option><option selected>2</option><option>3</option>
+                  <option>4</option><option>5</option><option>6</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="step-nav">
+            <span></span>
+            <button class="btn-nav next" onclick="goStep(2)">Choose Seats →</button>
+          </div>
+        </div>
+
+        <!-- ── STEP 2: Seat Selection ─────────────────────────── -->
+        <div class="step-panel" id="panel2">
+          <h2 style="font-family:var(--font-mono);font-size:1.3rem;margin-bottom:1.5rem;color:var(--accent2);">Choose Your Seats</h2>
+          <div class="screen-label">▬▬▬▬▬▬▬▬▬  SCREEN  ▬▬▬▬▬▬▬▬▬</div>
+          <div class="seat-legend">
+            <div class="legend-item"><div class="legend-dot available"></div>Available</div>
+            <div class="legend-item"><div class="legend-dot selected"></div>Selected</div>
+            <div class="legend-item" style="color:var(--gold)"><div class="legend-dot" style="background:rgba(245,200,66,0.1);border:1.5px solid rgba(245,200,66,0.3)"></div>VIP</div>
+            <div class="legend-item"><div class="legend-dot taken"></div>Taken</div>
+          </div>
+          <div class="seat-grid-wrapper">
+            <div class="seat-grid" id="seat-grid"></div>
+          </div>
+          <div class="seats-info">
+            <div><div class="label">Selected Seats</div><div class="value" id="selected-seats-display">None</div></div>
+            <div><div class="label">Price/Seat</div><div class="value">$12.00</div></div>
+            <div><div class="label">Total</div><div class="total" id="total-price">$0.00</div></div>
+          </div>
+          <div class="step-nav">
+            <button class="btn-nav back" onclick="goStep(1)">← Back</button>
+            <button class="btn-nav next" onclick="goStep(3)">Continue →</button>
+          </div>
+        </div>
+
+        <!-- ── STEP 3: Payment ─────────────────────────── -->
+        <div class="step-panel" id="panel3">
+          <h2 style="font-family:var(--font-mono);font-size:1.3rem;margin-bottom:1.75rem;color:var(--accent2);">Review & Payment</h2>
+
+          <div class="order-summary" id="order-summary">
+            <div class="order-row"><span>Movie</span><span id="sum-movie" class="price">—</span></div>
+            <div class="order-row"><span>Date & Time</span><span id="sum-datetime" class="price">—</span></div>
+            <div class="order-row"><span>Hall</span><span id="sum-hall" class="price">—</span></div>
+            <div class="order-row"><span>Seats</span><span id="sum-seats" class="price">—</span></div>
+            <div class="order-row"><span>Subtotal</span><span id="sum-subtotal" class="price">—</span></div>
+            <div class="order-row"><span>Booking Fee</span><span class="price">$1.50</span></div>
+            <div class="order-row"><span>Total</span><span id="sum-total" class="total">—</span></div>
+          </div>
+
+          <h3 style="font-family:var(--font-mono);font-size:0.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:1rem;">Payment Method</h3>
+          <div class="payment-methods">
+            <div class="pay-method selected" onclick="selectPay(this)">
+              <div class="icon">
+                <img src="payway-logo.svg" alt="aba"><br>
+              </div><span>ABA</span>
+            </div>
+
+          <div class="pay-method" onclick="selectPay(this)">
+            <div class="icon">  
+              <img src="mc-logo.svg" style="width: 70px; height: 70px;">
+            </div>
+            <span>Master Card</span>
+          </div>
+
+            <div class="pay-method" onclick="selectPay(this)">
+              <div class="icon">
+                <img src="logo3.png" alt="Visa Home" class="w-50 p-3">
+              </div>
+              <span>ACLEDA</span>
+          </div>
+            <div class="pay-method" onclick="selectPay(this)">
+              <div class="icon">
+                <img src="dollar-sign-solid-full.svg" alt="Other" style="height: 40px; width: 70px;">
+              </div>
+              <span>Others...</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Card Number</label>
+            <input type="text" placeholder="1234 5678 9012 3456" maxlength="19" id="card-num" oninput="formatCard(this)">
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div class="form-group">
+              <label>Expiry</label>
+              <input type="text" placeholder="MM / YY" maxlength="7">
+            </div>
+
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="text" placeholder="•••" maxlength="3">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Name on Card</label>
+            <input type="text" placeholder="Your name">
+          </div>
+
+          <label class="terms-check">
+            <input type="checkbox" id="terms"> I agree to the Terms & Conditions and understand this is a non-refundable booking.
+          </label>
+
+          <div class="step-nav">
+            <button class="btn-nav back" onclick="goStep(2)">← Back</button>
+            <button class="btn-nav confirm" onclick="confirmBooking()">✓ Confirm & Pay</button>
+          </div>
+        </div>
+
+        <!-- ── STEP 4: QR Ticket ─────────────────────────── -->
+        <div class="step-panel" id="panel4">
+          <h2 style="font-family:var(--font-mono);font-size:1.3rem;text-align:center;color:var(--green);margin-bottom:0.5rem;">🎉 Booking Confirmed!</h2>
+          <p style="text-align:center;color:var(--muted);font-family:var(--font-mono);font-size:0.85rem;margin-bottom:2rem;">Your QR ticket is ready. Show this at the entrance.</p>
+
+          <div class="ticket-wrapper">
+            <div class="ticket-card">
+              <div class="ticket-header">
+                <div class="cinema-name">🎬 Potato Cinema</div>
+                <div class="movie-title" id="tkt-movie">Movie Title</div>
+              </div>
+              <div class="ticket-body">
+                <div class="ticket-details">
+                  <div class="ticket-detail-item">
+                    <div class="td-label">Date</div>
+                    <div class="td-value" id="tkt-date">—</div>
+                  </div>
+                  <div class="ticket-detail-item">
+                    <div class="td-label">Time</div>
+                    <div class="td-value" id="tkt-time">—</div>
+                  </div>
+                  <div class="ticket-detail-item">
+                    <div class="td-label">Hall</div>
+                    <div class="td-value" id="tkt-hall">—</div>
+                  </div>
+                  <div class="ticket-detail-item">
+                    <div class="td-label">Seats</div>
+                    <div class="td-value" id="tkt-seats">—</div>
+                  </div>
+                </div>
+
+                <div class="ticket-divider"><div class="ticket-divider-line"></div></div>
+
+                <div class="qr-section">
+                  <div class="qr-label">Scan to Enter</div>
+                  <div id="qr-code"></div>
+                  <div class="qr-hint">Present this QR code at the entrance scanner</div>
+                  <div class="booking-ref" id="tkt-ref">REF: —</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ticket-actions">
+            <button class="btn btn-primary" onclick="downloadTicket()">⬇ Save Ticket</button>
+            <a href="my-tickets.html" class="btn btn-accent">🎟 View My Tickets</a>
+            <a href="index.html" class="btn btn-secondary">Back to Home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>Cool Cinema</h3>
+        <p>Experience the magic of movies like never before.</p>
+        <div class="social-icons">
+          <a href="#" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"/></svg></a>
+          <a href="#" aria-label="Twitter"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334q-.002-.211-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="movies.html">Movies</a></li>
+          <li><a href="cinema.html">Our Cinemas</a></li>
+          <li><a href="tickets.html">Book Tickets</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Payment</h4>
+        <img src="payway-logo.svg" alt="aba"><br>
+        <img src="mc-logo.svg" style="width: 70px; height: 70px;">
+        <img src="https://cdn.visa.com/v2/assets/images/logos/visa/blue/logo.png" alt="Visa Home" class="w-50 p-3">
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Cool Cinema. All rights reserved. | Designed with 🎬 for movie lovers</p>
+    </div>
+  </footer>
+
+  <script>
+    // ── State ──────────────────────────────────────────────
+    let currentStep = 1;
+    let selectedTime = '6:00 PM';
+    let selectedSeats = [];
+    const takenSeats = ['A3','A7','B2','B9','C5','C11','D4','D8','E1','E6','F3','F10','G7','H2','H12'];
+    const vipRows = ['A','B'];
+    const rows = ['A','B','C','D','E','F','G','H'];
+    const cols = 12;
+    const pricePerSeat = 12;
+    let bookingRef = '';
+
+    // ── Set today's date as default ───────────────────────
+    const dateInput = document.getElementById('sel-date');
+    const today = new Date();
+    dateInput.value = today.toISOString().split('T')[0];
+    dateInput.min = today.toISOString().split('T')[0];
+
+    // ── Read URL params ───────────────────────────────────
+    const params = new URLSearchParams(window.location.search);
+    const preselectedMovie = params.get('movie');
+    if (preselectedMovie) {
+      const sel = document.getElementById('sel-movie');
+      for (let opt of sel.options) {
+        if (opt.value.toLowerCase().includes(preselectedMovie.toLowerCase().split('+').join(' ').toLowerCase())) {
+          opt.selected = true; break;
+        }
+      }
+    }
+
+    // ── Build Seat Grid ───────────────────────────────────
+    function buildSeatGrid() {
+      const grid = document.getElementById('seat-grid');
+      grid.innerHTML = '';
+      rows.forEach(row => {
+        // Row label
+        const label = document.createElement('div');
+        label.className = 'seat-row-label';
+        label.textContent = row;
+        grid.appendChild(label);
+
+        for (let c = 1; c <= cols; c++) {
+          const id = row + c;
+          const seat = document.createElement('div');
+          seat.className = 'seat';
+          if (vipRows.includes(row)) seat.classList.add('vip');
+          if (takenSeats.includes(id)) { seat.classList.add('taken'); }
+          else {
+            seat.onclick = () => toggleSeat(seat, id);
+          }
+          grid.appendChild(seat);
+        }
+      });
+    }
+
+    function toggleSeat(el, id) {
+      const qty = parseInt(document.getElementById('sel-qty').value);
+      if (el.classList.contains('selected')) {
+        el.classList.remove('selected');
+        selectedSeats = selectedSeats.filter(s => s !== id);
+      } else {
+        if (selectedSeats.length >= qty) {
+          showToast(`You can only select ${qty} seat(s)`, 'error');
+          return;
+        }
+        el.classList.add('selected');
+        selectedSeats.push(id);
+      }
+      updateSeatsInfo();
+    }
+
+    function updateSeatsInfo() {
+      const display = document.getElementById('selected-seats-display');
+      const total = document.getElementById('total-price');
+      display.textContent = selectedSeats.length ? selectedSeats.join(', ') : 'None';
+      total.textContent = `$${(selectedSeats.length * pricePerSeat).toFixed(2)}`;
+    }
+
+    // ── Time Selection ────────────────────────────────────
+    function selectTime(el, time) {
+      document.querySelectorAll('.showtime-btn').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedTime = time;
+    }
+
+    // ── Payment method select ─────────────────────────────
+    function selectPay(el) {
+      document.querySelectorAll('.pay-method').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    // ── Card Formatter ────────────────────────────────────
+    function formatCard(input) {
+      let v = input.value.replace(/\D/g,'').substring(0,16);
+      input.value = v.replace(/(.{4})/g,'$1 ').trim();
+    }
+
+    // ── Step Navigation ───────────────────────────────────
+    function goStep(n) {
+      if (n === 2 && !selectedTime) { showToast('Please select a showtime', 'error'); return; }
+      if (n === 3 && selectedSeats.length === 0) { showToast('Please select at least one seat', 'error'); return; }
+
+      // Update step indicators
+      for (let i = 1; i <= 4; i++) {
+        const s = document.getElementById('s' + i);
+        s.classList.remove('active', 'done');
+        if (i < n) s.classList.add('done');
+        if (i === n) s.classList.add('active');
+      }
+
+      document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel' + n).classList.add('active');
+      currentStep = n;
+
+      if (n === 3) populateSummary();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function populateSummary() {
+      const movie = document.getElementById('sel-movie').value;
+      const date = document.getElementById('sel-date').value;
+      const hall = document.getElementById('sel-hall').value;
+      const subtotal = selectedSeats.length * pricePerSeat;
+      const total = subtotal + 1.5;
+
+      document.getElementById('sum-movie').textContent = movie;
+      document.getElementById('sum-datetime').textContent = `${date} at ${selectedTime}`;
+      document.getElementById('sum-hall').textContent = hall;
+      document.getElementById('sum-seats').textContent = selectedSeats.join(', ');
+      document.getElementById('sum-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById('sum-total').textContent = `$${total.toFixed(2)}`;
+    }
+
+    // ── Confirm Booking ───────────────────────────────────
+    function confirmBooking() {
+      if (!document.getElementById('terms').checked) {
+        showToast('Please accept the Terms & Conditions', 'error'); return;
+      }
+      const cardNum = document.getElementById('card-num').value.replace(/\s/g,'');
+      if (cardNum.length < 16) {
+        showToast('Please enter a valid card number', 'error'); return;
+      }
+
+      // Show processing overlay
+      document.getElementById('processing').classList.add('show');
+
+      setTimeout(() => {
+        document.getElementById('processing').classList.remove('show');
+        generateTicket();
+        goStep(4);
+      }, 2200);
+    }
+
+    // ── Generate QR Ticket ────────────────────────────────
+    function generateTicket() {
+      const movie = document.getElementById('sel-movie').value;
+      const date = document.getElementById('sel-date').value;
+      const hall = document.getElementById('sel-hall').value;
+
+      // Generate booking reference
+      bookingRef = 'PC-' + Math.random().toString(36).toUpperCase().slice(2,8);
+
+      // Fill ticket fields
+      document.getElementById('tkt-movie').textContent = movie;
+      document.getElementById('tkt-date').textContent = date;
+      document.getElementById('tkt-time').textContent = selectedTime;
+      document.getElementById('tkt-hall').textContent = hall.split(' — ')[0];
+      document.getElementById('tkt-seats').textContent = selectedSeats.join(', ');
+      document.getElementById('tkt-ref').textContent = 'REF: ' + bookingRef;
+
+      // ── Save to localStorage ──────────────────────────────
+      const subtotal = selectedSeats.length * pricePerSeat;
+      const total = subtotal + 1.5;
+      const booking = {
+        ref: bookingRef,
+        movie, date,
+        time: selectedTime,
+        hall: hall.split(" — ")[0],
+        seats: [...selectedSeats],
+        total,
+        bookedOn: new Date().toISOString()
+      };
+      const existing = JSON.parse(localStorage.getItem('pc_tickets') || '[]');
+      existing.unshift(booking);
+      localStorage.setItem('pc_tickets', JSON.stringify(existing));
+
+      // Clear previous QR
+      const qrContainer = document.getElementById('qr-code');
+      qrContainer.innerHTML = '';
+
+      // Build QR data
+      const qrData = JSON.stringify({
+        ref: bookingRef,
+        movie, date,
+        time: selectedTime,
+        hall, seats: selectedSeats,
+        cinema: 'Potato Cinema'
+      });
+
+      // Generate QR Code
+      new QRCode(qrContainer, {
+        text: qrData,
+        width: 160,
+        height: 160,
+        colorDark: '#000000',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+
+    // ── Download Ticket (screenshot-style) ───────────────
+    function downloadTicket() {
+      showToast('✅ Ticket saved! (In a real app, this would download a PDF)', 'success');
+    }
+
+    // ── Toast ─────────────────────────────────────────────
+    let toastTimer;
+    function showToast(msg, type = '') {
+      let t = document.querySelector('.toast');
+      if (!t) {
+        t = document.createElement('div');
+        t.className = 'toast';
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.className = 'toast ' + type;
+      clearTimeout(toastTimer);
+      setTimeout(() => t.classList.add('show'), 10);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+    }
+
+    // ── Init ──────────────────────────────────────────────
+    buildSeatGrid();
+  </script>
+</body>
+</html>

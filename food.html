@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Potato Cinema — Food & Drink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=DynaPuff:wght@400..700&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-top">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-face-smile fa-2xl"></i>
+        <span class="logo-text">Cool Cinema</span>
+      </a>
+      <div class="header-actions">
+        <a href="tickets.html" class="btn-pill">  
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-ticket" viewBox="0 0 16 16">
+          <path d="M0 4.5A1.5 1.5 0 0 1 1.5 3h13A1.5 1.5 0 0 1 16 4.5V6a.5.5 0 0 1-.5.5 1.5 1.5 0 0 0 0 3 .5.5 0 0 1 .5.5v1.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 11.5V10a.5.5 0 0 1 .5-.5 1.5 1.5 0 1 0 0-3A.5.5 0 0 1 0 6zM1.5 4a.5.5 0 0 0-.5.5v1.05a2.5 2.5 0 0 1 0 4.9v1.05a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5v-1.05a2.5 2.5 0 0 1 0-4.9V4.5a.5.5 0 0 0-.5-.5z"/>
+        </svg> Tickets</a>
+        <a href="login.html" class="btn-pill">Log in</a>
+        <a href="signup.html" class="btn-pill primary">Sign up</a>
+      </div>
+    </div>
+    <nav class="navbar">
+      <ul class="nav-link">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="movies.html">Movies</a></li>
+        <li><a href="cinema.html">Cinema</a></li>
+        <li><a href="food.html" class="active">Food & Drink</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="page-hero">
+    <div class="section-container">
+      <h1>🍿 Food & Drink</h1>
+      <p>Pre-order snacks and drinks delivered to your seat before the show</p>
+    </div>
+  </div>
+
+  <section class="combos-section">
+    <div class="section-container">
+      <h2 class="section-title">Combo Deals</h2>
+      <p class="section-subtitle">Best value for movie night</p>
+      <div class="combo-grid">
+
+        <div class="combo-card">
+          <div class="combo-icon">
+            <img src="https://i.pinimg.com/1200x/44/b5/50/44b550504a6093a33757e9e4323ee146.jpg">
+          </div>
+          <div class="combo-name">Classic Duo</div>
+          <div class="combo-desc">Large popcorn + any medium drink. The perfect pair for any film.</div>
+          <div class="combo-price">$5.00</div>
+        </div>
+
+        <div class="combo-card">
+          <div class="combo-icon">
+            <img src="https://i.pinimg.com/736x/bc/c6/9c/bcc69c3c2243bf3ca9dd1e3f5bb74cd2.jpg">
+          </div>
+          <div class="combo-name">Movie Feast</div>
+          <div class="combo-desc">XL popcorn, 2 drinks, nachos with dip. Made for sharing.</div>
+          <div class="combo-price">$11.99</div>
+        </div>
+
+        <div class="combo-card">
+          <div class="combo-icon">
+            <img src="https://i.pinimg.com/1200x/0a/c7/39/0ac739192601d2435836ff87220a723f.jpg">
+          </div>
+          <div class="combo-name">Cheese Hot Dog</div>
+          <div class="combo-desc">Nham hz jong nham tt</div>
+          <div class="combo-price">$4.99 
+            <span class="combo-save">Save 20%!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-section">
+    <div class="section-container">
+      <h2 class="section-title">Full Menu</h2>
+      <p class="section-subtitle">Order ahead and enjoy at your seat</p>
+
+      <div class="menu-tabs">
+        <button class="menu-tab active" onclick="filterMenu('all', this)">All Items</button>
+        <button class="menu-tab" onclick="filterMenu('snacks', this)">🍿 Snacks</button>
+        <button class="menu-tab" onclick="filterMenu('drinks', this)">🥤 Drinks</button>
+        <button class="menu-tab" onclick="filterMenu('meals', this)">🍕 Meals</button>
+        <button class="menu-tab" onclick="filterMenu('noodles', this)">🍜 Noodles</button>
+      </div>
+
+      <div class="menu-grid" id="menu-grid">
+        <div class="menu-item" data-cat="snacks">
+          <div class="menu-img">
+            <img src="https://images.unsplash.com/photo-1585647347483-22b66260dfff?w=400&q=80" alt="Popcorn"><span class="menu-badge popular">POPULAR</span>
+          </div>
+          <div class="menu-body">
+            <div class="menu-name">Butter Popcorn (Large)</div>
+            <div class="menu-desc">Classic buttery popcorn, freshly popped for your show.</div>
+            <div class="menu-footer">
+              <span class="menu-price">$5.99</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item" data-cat="snacks">
+          <div class="menu-img">
+            <img src="https://images.unsplash.com/photo-1539252554453-80ab65ce3586?w=400&q=80" alt="Nachos">
+          </div>
+          <div class="menu-body">
+            <div class="menu-name">Nachos & Cheese Dip</div>
+            <div class="menu-desc">Crispy tortilla chips served with warm nacho cheese sauce.</div>
+            <div class="menu-footer">
+              <span class="menu-price">$6.49</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item" data-cat="snacks">
+          <div class="menu-img">
+            <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=400&q=80" alt="Hotdog"><span class="menu-badge new">NEW</span>
+          </div>
+          <div class="menu-body">
+            <div class="menu-name">Cinema Hotdog</div>
+            <div class="menu-desc">Grilled beef hotdog in a toasted bun with your choice of sauce.</div>
+            <div class="menu-footer">
+              <span class="menu-price">$7.99</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item" data-cat="drinks">
+          <div class="menu-img">
+            <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400&q=80" alt="Soda"><span class="menu-badge popular">POPULAR</span>
+          </div>
+          <div class="menu-body">
+            <div class="menu-name">Fountain Soda (Large)</div>
+            <div class="menu-desc">Pepsi, Coke, Sprite, and more. Free refills available.</div>
+            <div class="menu-footer">
+              <span class="menu-price">$1.99</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item" data-cat="noodles">
+          <div class="menu-img">
+            <img src="https://i.pinimg.com/736x/12/d6/5e/12d65ed4f9ea2620a9bcd4ea6436d3c3.jpg" alt="Coffee">
+          </div>
+          <div class="menu-body">
+            <div class="menu-name">Buldak</div>
+            <div class="menu-desc">Spicy korean ramen</div>
+            <div class="menu-footer">
+              <span class="menu-price">$2.99</span>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item" data-cat="noodles">
+          <div class="menu-img">
+            <img src="https://i.pinimg.com/1200x/62/8b/31/628b313ecd29e1320ced5492d00a875e.jpg" alt="Cocktail">
+          </div>
+          <div class="menu-body">
+            <div class="menu-name">Indomie</div>
+            <div class="menu-desc">Vegetable + egg + meat</div>
+            <div class="menu-footer">
+              <span class="menu-price">$1.99</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item" data-cat="meals">
+          <div class="menu-img">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80" alt="Pizza">
+          </div>
+          <div class="menu-body">
+            <div class="menu-name">Personal Pizza</div>
+            <div class="menu-desc">Fresh dough, house tomato sauce, mozzarella. Served hot.</div>
+            <div class="menu-footer">
+              <span class="menu-price">$10.99</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item" data-cat="meals">
+          <div class="menu-img">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80" alt="Burger"><span class="menu-badge popular">POPULAR</span>
+          </div>
+          <div class="menu-body">
+            <div class="menu-name">Classic Smash Burger</div>
+            <div class="menu-desc">Double smash patty, cheese, caramelised onion, house sauce.</div>
+            <div class="menu-footer">
+              <span class="menu-price">$12.99</span>
+            </div>
+          </div>
+        </div>
+  </section>
+
+  <!-- Cart Bar -->
+  <!-- <div class="cart-bar" id="cart-bar">
+    <div class="cart-info">
+      <div class="cart-count" id="cart-count">0 items</div>
+      <div class="cart-total" id="cart-total">$0.00</div>
+    </div>
+    <button class="btn btn-accent" onclick="viewCart()">View Cart 🛒</button>
+  </div> -->
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>Cool Cinema</h3>
+        <p>Experience the magic of movies like never before.</p>
+        <div class="social-icons">
+          <a href="#" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"/></svg></a>
+          <a href="#" aria-label="Twitter"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334q-.002-.211-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="movies.html">Movies</a></li>
+          <li><a href="cinema.html">Our Cinemas</a></li>
+          <li><a href="tickets.html">Book Tickets</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Payment</h4>
+        <img src="payway-logo.svg" alt="aba"><br>
+        <img src="mc-logo.svg" style="width: 70px; height: 70px;">
+        <img src="https://cdn.visa.com/v2/assets/images/logos/visa/blue/logo.png" alt="Visa Home" class="w-50 p-3">
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Cool Cinema. All rights reserved. | Designed with 🎬 for movie lovers</p>
+    </div>
+  </footer>
+
+  <script>
+    let cart = [];
+
+    function filterMenu(cat, el) {
+      document.querySelectorAll('.menu-tab').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      document.querySelectorAll('#menu-grid .menu-item').forEach(item => {
+        if (cat === 'all' || item.dataset.cat === cat) item.style.display = '';
+        else item.style.display = 'none';
+      });
+    }
+
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      updateCart();
+      showToast('🛒 ' + name + ' added!', 'success');
+    }
+
+    function updateCart() {
+      const total = cart.reduce((s, i) => s + i.price, 0);
+      document.getElementById('cart-count').textContent = cart.length + ' item' + (cart.length !== 1 ? 's' : '');
+      document.getElementById('cart-total').textContent = '$' + total.toFixed(2);
+      document.getElementById('cart-bar').classList.toggle('visible', cart.length > 0);
+    }
+
+    let toastTimer;
+    function showToast(msg, type = '') {
+      let t = document.querySelector('.toast');
+      if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+      t.textContent = msg; t.className = 'toast ' + type;
+      clearTimeout(toastTimer);
+      setTimeout(() => t.classList.add('show'), 10);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+    }
+  </script>
+</body>
+</html>
